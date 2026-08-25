@@ -1,0 +1,15 @@
+# 运行时产物
+/bin/
+/evidence
+*.exe
+*.test
+*.out
+*.coverprofile
+
+# 本地环境变量
+.env
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
