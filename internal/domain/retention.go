@@ -45,7 +45,8 @@ func (p *RetentionPolicy) Validate() error {
 	return nil
 }
 
-// RetentionSatisfied reports whether the evidence age has passed the minimum retention period.
+// RetentionSatisfied reports whether the evidence age has reached the minimum retention period.
+// 恰好达到最短保留天数即视为满足，使边界日当天即可放行；不足最短天数则未满足。
 func (p *RetentionPolicy) RetentionSatisfied(ageDays int) bool {
-	return ageDays > p.MinDays
+	return ageDays >= p.MinDays
 }
