@@ -400,9 +400,11 @@ func (s *CollectionService) advanceTaskOnReview(ctx context.Context, evidence *d
 	if task.Status != domain.TaskAwaitingReview {
 		return nil
 	}
-	target := domain.TaskInProgress
-	if approve {
+	target := domain.TaskCompleted
+	if !approve {
 		target = domain.TaskCompleted
+		task.AssigneeID = ""
+		task.Deadline = time.Time{}
 	}
 	next, err := task.Status.Transition(target)
 	if err != nil {
