@@ -1,7 +1,6 @@
 package api
 
 import (
-	"context"
 	"net/http"
 
 	"evidence/internal/domain"
@@ -86,7 +85,7 @@ func (s *Server) handleCollectContent(w http.ResponseWriter, r *http.Request) {
 		respondError(w, &service.ValidationError{Field: "body", Message: "请求体不是合法 JSON"})
 		return
 	}
-	evidence, err := s.collectionSvc.CollectContent(context.Background(), r.PathValue("id"), req.HandlerID, req.Content)
+	evidence, err := s.collectionSvc.CollectContent(r.Context(), r.PathValue("id"), req.HandlerID, req.Content)
 	if err != nil {
 		respondError(w, err)
 		return

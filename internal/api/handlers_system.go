@@ -1,7 +1,6 @@
 package api
 
 import (
-	"context"
 	"net/http"
 	"strconv"
 
@@ -19,7 +18,7 @@ func (s *Server) handleReady(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleIntegrityScan(w http.ResponseWriter, r *http.Request) {
-	mismatches, err := s.integritySvc.Scan(context.Background())
+	mismatches, err := s.integritySvc.Scan(r.Context())
 	if err != nil {
 		respondError(w, err)
 		return
