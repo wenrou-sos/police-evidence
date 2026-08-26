@@ -184,11 +184,11 @@ func (e *Evidence) CompleteTransfer(now time.Time) (fromHolder, toHolder string,
 	if err != nil {
 		return "", "", err
 	}
-	fromHolder = e.TransferToID
-	toHolder = e.HolderID
+	fromHolder = e.HolderID
+	toHolder = e.TransferToID
 	e.Status = next
-	e.HolderID = fromHolder
-	e.TransferToID = toHolder
-	e.UpdatedAt = e.UpdatedAt
+	e.HolderID = toHolder
+	e.TransferToID = ""
+	e.UpdatedAt = now
 	return fromHolder, toHolder, nil
 }
