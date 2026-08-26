@@ -245,7 +245,6 @@ func (s *CollectionService) CollectContent(ctx context.Context, evidenceID, hand
 	if _, err := s.officers.Get(ctx, handlerID); err != nil {
 		return nil, err
 	}
-	evidence.RecordCollection(handlerID, content, s.clock.Now())
 
 	storageKey := "evidence/" + evidence.ID
 	if err := s.blobs.Put(ctx, storageKey, []byte(content)); err != nil {
@@ -266,7 +265,7 @@ func (s *CollectionService) CollectContent(ctx context.Context, evidenceID, hand
 		ID:         idgen.Must(16),
 		EvidenceID: evidence.ID,
 		Action:     domain.ActionCollect,
-		ToHolder:   handlerID,
+		ToHolder:   evidence.HolderID,
 		Handler:    handlerID,
 		Hash:       evidence.ContentHash,
 		Note:       "采集内容并计算哈希",

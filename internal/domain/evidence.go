@@ -177,11 +177,3 @@ func (e *Evidence) Validate() error {
 	}
 	return nil
 }
-
-// RecordCollection records metadata produced during content collection.
-func (e *Evidence) RecordCollection(operatorID, content string, now time.Time) {
-	e.HolderID = operatorID
-	e.CollectedBy = operatorID
-	e.CollectedAt = now
-	e.Description = content
-}
